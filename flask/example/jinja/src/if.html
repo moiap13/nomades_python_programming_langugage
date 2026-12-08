@@ -1,0 +1,13 @@
+{% extends '_base.html' %}
+
+{% block title %}If{% endblock %}
+
+{% block content %}
+<h1>If</h1>
+  
+{% if age >= 18 %}
+  <h2>You are allowed to vote</h2>
+{% else %}
+  <h2>You are <span style="color: red;">not</span> allowed to vote</h2>
+{% endif %}
+{% endblock %}

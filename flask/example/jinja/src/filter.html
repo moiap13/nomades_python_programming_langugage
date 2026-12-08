@@ -1,0 +1,13 @@
+{% extends '_base.html' %}
+
+{% block title %}Filter{% endblock %}
+
+{% block content %}
+<h1>Filter</h1>
+
+<ol>
+  {% for comment in comments %}
+  <li>{{ comment | safe }}</li>
+  {% endfor %}
+</ol>
+{% endblock %}
