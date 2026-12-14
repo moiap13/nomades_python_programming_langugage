@@ -1,0 +1,21 @@
+{% extends 'includes/_base.html' %}
+
+{% block title %}
+Add Post
+{% endblock %}
+
+{% block contents %}
+<h1>Add Post</h1>
+<form action="{{ url_for('post_add') }}" method="post">
+  <div class="form-group">
+    <label for="title">Post Title</label>
+    <input type="text" class="form-control" id="title" name="title" placeholder="Enter post title">
+  </div>
+  <div class="form-group mt-3">
+    <label for="content">Post Content</label>
+    <textarea class="form-control" id="content" name="content" placeholder="Enter post content" rows="5"
+      cols="40"></textarea>
+  </div>
+  <button type="submit" class="btn btn-primary mt-3">Add Post</button>
+</form>
+{% endblock %}
