@@ -1,0 +1,27 @@
+services:
+  flask:
+    build:
+      context: .
+      dockerfile: Dockerfile.flask
+    ports:
+      - "8000:8000"          # hôte:conteneur — le navigateur atteint Flask ici
+    environment:
+      # Le navigateur de l'utilisateur charge le dashboard dans l'iframe :
+      # l'adresse doit être joignable DEPUIS le navigateur -> localhost.
+      STREAMLIT_URL: "http://localhost:8501"
+      FLASK_DEBUG: "0"
+    restart: unless-stopped
+
+  streamlit:
+    build:
+      context: .
+      dockerfile: Dockerfile.streamlit
+    ports:
+      - "8501:8501"
+    environment:
+      # Le conteneur Streamlit appelle Flask via le réseau interne de
+      # Compose : le nom du service ("flask") fait office d'adresse.
+      FLASK_API_URL: "http://flask:8000/api/temperatures"
+    depends_on:
+      - flask
+    restart: unless-stopped

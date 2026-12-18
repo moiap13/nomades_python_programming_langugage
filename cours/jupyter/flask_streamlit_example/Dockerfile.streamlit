@@ -1,0 +1,15 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+COPY requirements-streamlit.txt .
+RUN pip install --no-cache-dir -r requirements-streamlit.txt
+
+COPY dashboard.py .
+
+EXPOSE 8501
+
+# --server.address=0.0.0.0 est indispensable dans un conteneur :
+# sans lui, Streamlit n'écoute que sur localhost *du conteneur*,
+# et le port publié par Docker ne mène nulle part.
+CMD ["streamlit", "run", "dashboard.py", "--server.port=8501", "--server.address=0.0.0.0"]

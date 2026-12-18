@@ -1,0 +1,16 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+# D'abord les dépendances : cette couche est mise en cache tant que
+# requirements-flask.txt ne change pas (builds rapides ensuite).
+COPY requirements-flask.txt .
+RUN pip install --no-cache-dir -r requirements-flask.txt
+
+# Puis le code de l'application.
+COPY app.py .
+COPY templates ./templates
+
+EXPOSE 8000
+
+CMD ["python", "app.py"]
