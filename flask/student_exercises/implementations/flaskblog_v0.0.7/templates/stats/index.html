@@ -1,0 +1,40 @@
+{% extends 'includes/_base.html' %}
+
+{% block title %}
+Stats
+{% endblock %}
+
+
+{% block contents %}
+<h1>Stats</h1>
+<div class="row mb-3 border p-3 rounded-3">
+  <div class="col-12">
+    <form action="" method="GET" class="d-flex align-items-end gap-3 flex-wrap">
+      <div class="flex-grow-1">
+        <label for="ville" class="form-label">Villes (sélection multiple)</label>
+        <select class="form-select" id="ville" name="ville" multiple size="3">
+          {% for v in villes %}
+          <option value="{{ v }}" {% if v in request.args.getlist('ville') %}selected{% endif %}>{{ v }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary">Filtrer</button>
+    </form>
+  </div>
+</div>
+
+<div class="row" style="height: 400px;">
+  <div class="col-6">
+    <h2>Stats data</h2>
+    {{ cities_temp_table | safe }}
+  </div>
+  <div class="col-6">
+    {{ cities_temp_bar | safe }}
+  </div>
+</div>
+<div class="row mb-5">
+  <div class="col-12">
+    {{ map_html | safe }}
+  </div>
+</div>
+{% endblock %}

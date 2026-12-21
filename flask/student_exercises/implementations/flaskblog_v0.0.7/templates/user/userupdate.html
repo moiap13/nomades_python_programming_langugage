@@ -1,0 +1,19 @@
+{% extends 'includes/_base.html' %}
+{% from 'includes/_macros.html' import display_input %}
+
+{% block title %}
+User Info
+{% endblock %}
+
+{% block contents %}
+<h1>User update</h1>
+<form action="{{ url_for('user.user_update') }}" method="POST" enctype="multipart/form-data">
+  {{ display_input(form.firstname) }}
+  {{ display_input(form.lastname) }}
+  {{ display_input(form.uid) }}
+  {{ display_input(form.email) }}
+  {{ display_input(form.pp) }}
+
+  <button type="submit" class="btn btn-primary">Update</button>
+</form>
+{% endblock %}

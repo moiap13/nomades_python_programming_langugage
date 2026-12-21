@@ -1,0 +1,16 @@
+{% extends 'includes/_base.html' %}
+{% from 'includes/_macros.html' import display_input %}
+
+{% block title %}
+Add Post
+{% endblock %}
+
+{% block contents %}
+<h1>Add Post</h1>
+<form action="{{ url_for('post.post_add') }}" method="post">
+  {{ display_input(form.title) }}
+  {{ display_input(form.content) }}
+
+  <button type="submit" class="btn btn-primary">Add Post</button>
+</form>
+{% endblock %}
